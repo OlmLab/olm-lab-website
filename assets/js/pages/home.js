@@ -20,7 +20,7 @@ class Component extends DCLogic {
     const st = this.state || {};
     if (st.hold || !this.slidesRolling()) return;
     if (this._lastNav && Date.now() - this._lastNav < 5000) return;
-    this.setState({ slide: ((st.slide || 0) + 1) % 5 });
+    this.setState({ slide: ((st.slide || 0) + 1) % 6 });
   }
   motionPref() {
     let saved = null;
@@ -121,7 +121,7 @@ class Component extends DCLogic {
     }
     const sl = (this.state && this.state.slide) || 0;
     const rolling = this.slidesRolling();
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 6; i++) {
       vals['slideOp' + i] = i === sl ? 1 : 0;
       vals['slideHidden' + i] = i === sl ? 'false' : 'true';
       vals['slideVis' + i] = i === sl ? 'visible' : 'hidden';
