@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
-<meta name="robots" content="noindex">
 <title>Code &amp; Data | Olm Lab | University of Colorado Boulder</title>
 <link rel="stylesheet" href="assets/css/site.css">
 <style>
@@ -85,10 +84,20 @@ a{text-decoration-skip-ink:none}
 </section>
 
 <div style="max-width: 1120px; margin: 0 auto; padding: 56px clamp(20px, 5vw, 48px) 72px">
-<p style="margin: 0 0 8px; font-size: 19px; line-height: 1.55">Below are the programs we have developed and the datasets that accompany our papers. All of our code is available on <a href="https://github.com/MrOlm">GitHub<span class="sr-only"> (all of the lab’s code)</span></a>.</p>
+<p style="margin: 0 0 8px; font-size: 19px; line-height: 1.55">Below are the programs we have developed and the datasets that accompany our papers. Our code is on GitHub, under <a href="https://github.com/OlmLab">OlmLab<span class="sr-only"> (the lab’s GitHub organization)</span></a> and <a href="https://github.com/MrOlm">MrOlm<span class="sr-only"> (Matt Olm’s GitHub account)</span></a>.</p>
 <section style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px 48px; padding: 24px 0 48px; border-top: 1px solid #E7E7E7">
 <h2 style="flex: 1 1 220px; margin: 0; font-size: 22px; line-height: 1.3; font-weight: 600">Software</h2>
 <div style="flex: 999 1 560px; min-width: 0; max-width: 66ch; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<strong style="font-weight: 600; font-size: 18px">ZipStrain</strong>
+<p style="margin: 0">Fast, precise strain-resolved metagenomics at scale. It profiles mapped reads at single-nucleotide resolution and compares samples to tell whether they share a strain.</p>
+<span style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; margin-top: 4px"><a href="https://github.com/OlmLab/ZipStrain">GitHub<span class="sr-only">: ZipStrain</span></a><a href="https://olmlab.github.io/ZipStrain/">Documentation<span class="sr-only">: ZipStrain</span></a><a href="https://doi.org/10.64898/2026.05.20.726564">Preprint<span class="sr-only">: ZipStrain</span></a></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<strong style="font-weight: 600; font-size: 18px">MetaTrawl</strong>
+<p style="margin: 0">A workflow and database for strain analysis across large metagenomic collections. Starting from SRA accessions or local reads, it handles reference discovery, alignment, ZipStrain profiling and pairwise comparisons, and lets you add samples over time.</p>
+<span style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; margin-top: 4px"><a href="https://github.com/OlmLab/MetaTrawl">GitHub<span class="sr-only">: MetaTrawl</span></a><a href="https://pypi.org/project/metatrawl/">PyPI<span class="sr-only">: MetaTrawl</span></a></span>
+</div>
 <div style="display: flex; flex-direction: column; gap: 4px">
 <strong style="font-weight: 600; font-size: 18px">inStrain</strong>
 <p style="margin: 0">Profiles population microdiversity from metagenomic data and sensitively detects shared microbial strains.</p>
@@ -110,6 +119,11 @@ a{text-decoration-skip-ink:none}
 <section style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px 48px; padding: 48px 0; border-top: 1px solid #E7E7E7">
 <h2 style="flex: 1 1 220px; margin: 0; font-size: 22px; line-height: 1.3; font-weight: 600">Data</h2>
 <div style="flex: 999 1 560px; min-width: 0; max-width: 66ch; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<strong style="font-weight: 600; font-size: 18px">Microbiome Repo</strong>
+<p style="margin: 0">A curated, evidence-linked catalog of public human shotgun-metagenome studies, with per-sample metadata. Its Infant Gut Shotgun-Metagenome Catalog covers 389 studies and more than 150,000 samples.</p>
+<span style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; margin-top: 4px"><a href="https://olmlab.github.io/microbiome_repo/">Website<span class="sr-only">: Microbiome Repo</span></a><a href="https://github.com/OlmLab/microbiome_repo">GitHub<span class="sr-only">: Microbiome Repo</span></a></span>
+</div>
 <div style="display: flex; flex-direction: column; gap: 4px">
 <strong style="font-weight: 600; font-size: 18px">Hadza hunter-gatherer metagenomes</strong>
 <p style="margin: 0">Genomes, mapping databases and inStrain profiles supporting “Ultra-deep sequencing of Hadza hunter-gatherers recovers vanishing gut microbes” (<em>Cell</em>, 2023).</p>

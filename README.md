@@ -42,8 +42,5 @@ Every page has a Content-Security-Policy tag, so browsers load files only from t
 any script, font, image or embed hosted somewhere else. If a page needs one of those, add the file to
 this repository.
 
-While the site is in staging, every page has `<meta name="robots" content="noindex">` so search
-engines leave it out of their results. Delete that line from every page at launch.
-
 Only the site maintainers have write access to this repository, and each of them should have
 two-factor authentication turned on.
