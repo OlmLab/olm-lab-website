@@ -8,13 +8,21 @@ Run it again whenever you add a paper or want fresh citation counts:
 
     python3 scripts/build_publications.py
 
+To show Altmetric attention scores, set an Altmetric API key first; without
+one the page links to each paper's Altmetric page instead:
+
+    ALTMETRIC_API_KEY=your-key python3 scripts/build_publications.py
+
 It uses only the Python standard library.
 """
 import datetime
 import html
 import json
+import os
 import re
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter, OrderedDict
@@ -52,6 +60,21 @@ def fetch_openalex(entries):
     for e in entries:
         if "openalex" in e:
             out[e["openalex"]] = fetch(f"{API}/{e['openalex']}")
+    return out
+
+
+def fetch_altmetric(dois, key):
+    """Return {doi: (score, details_url)} for the DOIs Altmetric knows about."""
+    out = {}
+    for doi in dois:
+        url = "https://api.altmetric.com/v1/doi/" + urllib.parse.quote(doi, safe="/") + "?" + urllib.parse.urlencode({"key": key})
+        try:
+            d = fetch(url)
+            out[doi.lower()] = (round(d.get("score") or 0), d.get("details_url"))
+        except urllib.error.HTTPError as err:
+            if err.code != 404:  # 404 means Altmetric has no record of this paper
+                raise
+        time.sleep(1)  # Altmetric asks for no more than one call per second
     return out
 
 
@@ -110,7 +133,7 @@ def preprint_server(venue):
     return venue
 
 
-def build_item(e, w, members):
+def build_item(e, w, members, altmetric):
     doi = e.get("doi")
     date = e.get("date") or w["publication_date"]
     title = e.get("title") or w["title"]
@@ -146,7 +169,13 @@ def build_item(e, w, members):
     metrics = [f'<a class="m" href="{esc(scholar)}" title="Citations counted by OpenAlex; opens the paper on Google Scholar">'
                f'<span class="m-k">Cited by</span><span class="m-v">{cites:,}</span>'
                f'<span class="sr-only"> (Google Scholar): {esc(title)}</span></a>']
-    if doi:
+    if doi and doi.lower() in altmetric:
+        score, details = altmetric[doi.lower()]
+        metrics.append(f'<a class="m" href="{esc(details or "https://www.altmetric.com/details/doi/" + doi)}" '
+                       f'title="Altmetric Attention Score: news, social media and policy mentions">'
+                       f'<span class="m-k">Altmetric</span><span class="m-v">{score:,}</span>'
+                       f'<span class="sr-only"> attention score for: {esc(title)}</span></a>')
+    elif doi:
         metrics.append(f'<a class="m" href="https://www.altmetric.com/details/doi/{esc(doi)}" '
                        f'title="News, social media and policy mentions on Altmetric">'
                        f'<span class="m-k">Altmetric</span><span class="m-v m-go" aria-hidden="true">↗</span>'
@@ -246,7 +275,11 @@ def main():
     if missing:
         sys.exit("Not found in OpenAlex: " + ", ".join(missing))
 
-    items = [build_item(e, found[(e.get("doi") or "").lower() or e["openalex"]], members) for e in entries]
+    key = os.environ.get("ALTMETRIC_API_KEY")
+    altmetric = fetch_altmetric([e["doi"] for e in entries if "doi" in e], key) if key else {}
+    if not key:
+        print("No ALTMETRIC_API_KEY set; showing Altmetric links without scores.")
+    items = [build_item(e, found[(e.get("doi") or "").lower() or e["openalex"]], members, altmetric) for e in entries]
     lab = [t for t in items if t[0] >= cfg["lab_start"]]
     earlier = [t for t in items if t[0] < cfg["lab_start"]]
     n = Counter(k for _, k, _, _ in items)
