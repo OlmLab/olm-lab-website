@@ -54,28 +54,27 @@ a{text-decoration-skip-ink:none}
 .repo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:14px;color:#646464}
 .repo svg{flex:none}
 .repo-slug{display:inline-flex;align-items:center;gap:6px}
+.stat{display:inline-flex;align-items:center;gap:5px}
 .lang{display:inline-flex;align-items:center;gap:6px}
 .lang::before{content:"";width:11px;height:11px;border-radius:50%;background:#3572A5}
 .card h3,.data h3{margin:0;font-size:24px;line-height:1.2;font-weight:700}
 .card p,.data p{margin:0}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
 .btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border:1px solid #D0D0D0;border-radius:999px;font-size:15px;font-weight:600;text-decoration:none;background:#FFFFFF}
 .btn:hover{border-color:#000000;text-decoration:none}
 .btn-main{background:#111111;border-color:#111111;color:#FFFFFF}
 .btn-main:hover{background:#000000;color:#FFFFFF}
-.c-zip .card-media{background:#FDF3D8;padding:18px 0}.c-zip .tag{background:#FDF3D8;color:#7A5410}
-.c-mt .card-media{background:#F8F4E9}.c-mt .tag{background:#E3F1EE;color:#1F5E55}
-.c-is .card-media{background:#FFFFFF;padding:12px}.c-is .tag{background:#FCE6DD;color:#8A3A1E}
-.c-dr .card-media{background:#FFFFFF;padding:12px}.c-dr .tag{background:#E4ECF8;color:#234C86}
-.data{display:flex;flex-wrap:wrap;border-radius:14px;overflow:hidden;border:1px solid #0F4C5C}
-.data-stats{flex:1 1 300px;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:36px 32px;background:#0F4C5C;color:#FFFFFF;position:relative;overflow:hidden}
-.data-stats b{display:block;font-size:clamp(40px,6vw,60px);line-height:1;font-weight:700;letter-spacing:-0.02em}
-.data-stats span{font-size:16px;color:#CFE6EA}
-.dots{position:absolute;right:-30px;top:-30px;width:170px;height:170px;opacity:.3}
+.c-zip .card-media{background:#FDF3D8;padding:18px 0}
+.c-mt .card-media{background:#F8F4E9}
+.c-is .card-media{background:#FFFFFF;padding:12px}
+.c-dr .card-media{background:#FFFFFF;padding:12px}
+.data{display:flex;flex-wrap:wrap;border-radius:14px;overflow:hidden;border:1px solid #E7E7E7}
+.data-media{flex:1 1 300px;display:flex;align-items:center;justify-content:center;padding:28px;background:radial-gradient(circle at 50% 45%,#1C6676 0%,#0B3440 75%)}
+.data-media img{display:block;width:100%;max-width:340px;height:auto;filter:drop-shadow(0 12px 28px rgba(0,0,0,.45))}
+.big{display:flex;flex-wrap:wrap;gap:8px 28px;margin:4px 0}
+.big b{display:block;font-size:30px;line-height:1.1;font-weight:700;color:#7A5410}
+.big span{font-size:14px;color:#646464}
 .data .card-body{flex:999 1 360px;background:#FFFFFF}
-.data .tag{background:#DDEFF2;color:#0F4C5C}
 @media (prefers-reduced-motion: reduce){.card,.card:hover{transition:none;transform:none}}
 </style>
 <script src="assets/js/dc-lite.js" defer></script>
@@ -123,40 +122,36 @@ a{text-decoration-skip-ink:none}
 <article class="card c-zip">
 <div class="card-media"><img src="assets/img/code/zipstrain-logo.svg" alt="ZipStrain logo: a zipper whose teeth are colored DNA bases" loading="lazy"></div>
 <div class="card-body">
-<div class="repo"><span class="repo-slug"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"></path></svg>OlmLab/ZipStrain</span><span class="lang">Python</span></div>
+<div class="repo"><span class="repo-slug"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"></path></svg>OlmLab/ZipStrain</span><span class="lang">Python</span><span class="stat" title="GitHub stars"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"></path></svg>17<span class="sr-only"> GitHub stars</span></span><span class="stat" title="Bioconda downloads"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z"></path><path fill="currentColor" d="M7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"></path></svg>7.0k<span class="sr-only"> Bioconda</span> downloads</span></div>
 <h3>ZipStrain</h3>
 <p>Fast, precise strain-resolved metagenomics at scale. It profiles mapped reads at single-nucleotide resolution and compares samples to tell whether they share a strain.</p>
-<div class="tags"><span class="tag">New</span><span class="tag">Strain tracking</span></div>
 <div class="btns"><a class="btn btn-main" href="https://github.com/OlmLab/ZipStrain">GitHub<span class="sr-only">: ZipStrain</span></a><a class="btn" href="https://olmlab.github.io/ZipStrain/">Docs<span class="sr-only">: ZipStrain</span></a><a class="btn" href="https://doi.org/10.64898/2026.05.20.726564">Preprint<span class="sr-only">: ZipStrain</span></a></div>
 </div>
 </article>
 <article class="card c-mt">
 <div class="card-media"><img src="assets/img/code/metatrawl-concept.svg" alt="MetaTrawl concept art: a tree of microbial genomes over many sequencing samples" loading="lazy"></div>
 <div class="card-body">
-<div class="repo"><span class="repo-slug"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"></path></svg>OlmLab/MetaTrawl</span><span class="lang">Python</span></div>
+<div class="repo"><span class="repo-slug"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"></path></svg>OlmLab/MetaTrawl</span><span class="lang">Python</span><span class="stat" title="Bioconda downloads"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z"></path><path fill="currentColor" d="M7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"></path></svg>4.5k<span class="sr-only"> Bioconda</span> downloads</span></div>
 <h3>MetaTrawl</h3>
 <p>A workflow and database for strain analysis across large metagenomic collections. Starting from SRA accessions or local reads, it handles reference discovery, alignment, ZipStrain profiling and pairwise comparisons, and lets you add samples over time.</p>
-<div class="tags"><span class="tag">New</span><span class="tag">Workflow</span><span class="tag">Database</span></div>
 <div class="btns"><a class="btn btn-main" href="https://github.com/OlmLab/MetaTrawl">GitHub<span class="sr-only">: MetaTrawl</span></a><a class="btn" href="https://pypi.org/project/metatrawl/">PyPI<span class="sr-only">: MetaTrawl</span></a></div>
 </div>
 </article>
 <article class="card c-is">
 <div class="card-media"><img src="assets/img/code/instrain-overview.jpg" alt="inStrain workflow: microbiome samples, metagenomic reads, mapping files, inStrain profile and inStrain compare" loading="lazy"></div>
 <div class="card-body">
-<div class="repo"><span class="repo-slug"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"></path></svg>MrOlm/inStrain</span><span class="lang">Python</span></div>
+<div class="repo"><span class="repo-slug"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"></path></svg>MrOlm/inStrain</span><span class="lang">Python</span><span class="stat" title="GitHub stars"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"></path></svg>196<span class="sr-only"> GitHub stars</span></span><span class="stat" title="Bioconda downloads"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z"></path><path fill="currentColor" d="M7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"></path></svg>109k<span class="sr-only"> Bioconda</span> downloads</span></div>
 <h3>inStrain</h3>
 <p>Profiles population microdiversity from metagenomic data and sensitively detects shared microbial strains.</p>
-<div class="tags"><span class="tag">Microdiversity</span><span class="tag">Strain sharing</span></div>
 <div class="btns"><a class="btn btn-main" href="https://github.com/MrOlm/inStrain">GitHub<span class="sr-only">: inStrain</span></a><a class="btn" href="https://instrain.readthedocs.io/en/latest/">Docs<span class="sr-only">: inStrain</span></a><a class="btn" href="https://doi.org/10.1038/s41587-020-00797-0">Paper<span class="sr-only">: inStrain</span></a></div>
 </div>
 </article>
 <article class="card c-dr">
 <div class="card-media"><img src="assets/img/code/drep-strains.jpg" alt="dRep figure: genomes clustered into strains and species" loading="lazy"></div>
 <div class="card-body">
-<div class="repo"><span class="repo-slug"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"></path></svg>MrOlm/drep</span><span class="lang">Python</span></div>
+<div class="repo"><span class="repo-slug"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"></path></svg>MrOlm/drep</span><span class="lang">Python</span><span class="stat" title="GitHub stars"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"></path></svg>366<span class="sr-only"> GitHub stars</span></span><span class="stat" title="Bioconda downloads"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z"></path><path fill="currentColor" d="M7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"></path></svg>118k<span class="sr-only"> Bioconda</span> downloads</span></div>
 <h3>dRep</h3>
 <p>Rapid comparison and dereplication of genomes.</p>
-<div class="tags"><span class="tag">Genome comparison</span><span class="tag">Dereplication</span></div>
 <div class="btns"><a class="btn btn-main" href="https://github.com/MrOlm/drep">GitHub<span class="sr-only">: dRep</span></a><a class="btn" href="https://drep.readthedocs.io/en/latest/">Docs<span class="sr-only">: dRep</span></a><a class="btn" href="https://doi.org/10.1038/ismej.2017.126">Paper<span class="sr-only">: dRep</span></a></div>
 </div>
 </article>
@@ -166,15 +161,16 @@ a{text-decoration-skip-ink:none}
 <section style="padding: 48px 0 0; border-top: 1px solid #E7E7E7">
 <h2 style="margin: 0 0 24px; font-size: 26px; line-height: 1.3; font-weight: 600">Data</h2>
 <article class="data">
-<div class="data-stats"><svg class="dots" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3" fill="#8FB8DE"/><circle cx="10" cy="30" r="3" fill="#F2C14E"/><circle cx="10" cy="50" r="5" fill="#F2C14E"/><circle cx="10" cy="70" r="5" fill="#E07A5F"/><circle cx="10" cy="130" r="3" fill="#E07A5F"/><circle cx="10" cy="170" r="5" fill="#E07A5F"/><circle cx="10" cy="190" r="5" fill="#F2C14E"/><circle cx="30" cy="30" r="6" fill="#FFFFFF"/><circle cx="30" cy="50" r="4" fill="#8FB8DE"/><circle cx="30" cy="70" r="5" fill="#F2C14E"/><circle cx="30" cy="110" r="5" fill="#FFFFFF"/><circle cx="30" cy="130" r="6" fill="#FFFFFF"/><circle cx="30" cy="150" r="6" fill="#6CC3B5"/><circle cx="30" cy="170" r="5" fill="#F2C14E"/><circle cx="30" cy="190" r="6" fill="#E07A5F"/><circle cx="50" cy="10" r="6" fill="#E07A5F"/><circle cx="50" cy="30" r="4" fill="#F2C14E"/><circle cx="50" cy="50" r="4" fill="#8FB8DE"/><circle cx="50" cy="70" r="5" fill="#8FB8DE"/><circle cx="50" cy="110" r="4" fill="#E07A5F"/><circle cx="50" cy="130" r="3" fill="#6CC3B5"/><circle cx="50" cy="150" r="4" fill="#F2C14E"/><circle cx="50" cy="170" r="4" fill="#E07A5F"/><circle cx="50" cy="190" r="3" fill="#E07A5F"/><circle cx="70" cy="10" r="5" fill="#E07A5F"/><circle cx="70" cy="30" r="5" fill="#E07A5F"/><circle cx="70" cy="90" r="3" fill="#E07A5F"/><circle cx="70" cy="110" r="6" fill="#E07A5F"/><circle cx="70" cy="130" r="6" fill="#FFFFFF"/><circle cx="70" cy="170" r="3" fill="#E07A5F"/><circle cx="70" cy="190" r="4" fill="#E07A5F"/><circle cx="90" cy="30" r="5" fill="#FFFFFF"/><circle cx="90" cy="50" r="4" fill="#8FB8DE"/><circle cx="90" cy="90" r="3" fill="#F2C14E"/><circle cx="90" cy="130" r="4" fill="#FFFFFF"/><circle cx="90" cy="150" r="6" fill="#FFFFFF"/><circle cx="90" cy="170" r="3" fill="#F2C14E"/><circle cx="110" cy="10" r="6" fill="#6CC3B5"/><circle cx="110" cy="30" r="4" fill="#8FB8DE"/><circle cx="110" cy="50" r="3" fill="#6CC3B5"/><circle cx="110" cy="70" r="4" fill="#8FB8DE"/><circle cx="110" cy="110" r="3" fill="#F2C14E"/><circle cx="110" cy="130" r="4" fill="#FFFFFF"/><circle cx="110" cy="150" r="4" fill="#8FB8DE"/><circle cx="110" cy="190" r="3" fill="#E07A5F"/><circle cx="130" cy="10" r="6" fill="#F2C14E"/><circle cx="130" cy="30" r="3" fill="#8FB8DE"/><circle cx="130" cy="50" r="4" fill="#E07A5F"/><circle cx="130" cy="70" r="6" fill="#E07A5F"/><circle cx="130" cy="110" r="5" fill="#E07A5F"/><circle cx="130" cy="170" r="5" fill="#6CC3B5"/><circle cx="130" cy="190" r="4" fill="#E07A5F"/><circle cx="150" cy="10" r="3" fill="#6CC3B5"/><circle cx="150" cy="30" r="6" fill="#FFFFFF"/><circle cx="150" cy="50" r="6" fill="#8FB8DE"/><circle cx="150" cy="70" r="3" fill="#6CC3B5"/><circle cx="150" cy="110" r="5" fill="#F2C14E"/><circle cx="150" cy="130" r="6" fill="#6CC3B5"/><circle cx="150" cy="150" r="4" fill="#6CC3B5"/><circle cx="150" cy="170" r="5" fill="#FFFFFF"/><circle cx="170" cy="10" r="6" fill="#F2C14E"/><circle cx="170" cy="30" r="3" fill="#8FB8DE"/><circle cx="170" cy="50" r="5" fill="#FFFFFF"/><circle cx="170" cy="90" r="3" fill="#FFFFFF"/><circle cx="170" cy="130" r="5" fill="#F2C14E"/><circle cx="170" cy="150" r="6" fill="#8FB8DE"/><circle cx="170" cy="170" r="5" fill="#8FB8DE"/><circle cx="170" cy="190" r="6" fill="#8FB8DE"/><circle cx="190" cy="10" r="3" fill="#FFFFFF"/><circle cx="190" cy="50" r="6" fill="#8FB8DE"/><circle cx="190" cy="110" r="4" fill="#E07A5F"/><circle cx="190" cy="150" r="3" fill="#FFFFFF"/><circle cx="190" cy="170" r="4" fill="#6CC3B5"/></svg><div><b>389</b><span>infant gut studies</span></div><div><b>150,000+</b><span>shotgun metagenome samples</span></div></div>
+<div class="data-media"><img src="assets/img/code/microbiome-repo-globe.png" alt="Globe shaded by the number of Microbiome Repo projects from each country" loading="lazy"></div>
 <div class="card-body">
 <div class="repo"><span class="repo-slug"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"></path></svg>OlmLab/microbiome_repo</span></div>
 <h3>Microbiome Repo</h3>
-<p>A curated, evidence-linked catalog of public human shotgun-metagenome studies, with per-sample metadata. The first release is the Infant Gut Shotgun-Metagenome Catalog.</p>
-<div class="tags"><span class="tag">Catalog</span><span class="tag">Sample metadata</span></div>
-<div class="btns"><a class="btn btn-main" href="https://microbiomerepo.com/">Website<span class="sr-only">: Microbiome Repo</span></a><a class="btn" href="https://github.com/OlmLab/microbiome_repo">GitHub<span class="sr-only">: Microbiome Repo</span></a></div>
+<p>Evidence-linked metadata for public human microbiome sequencing data: shotgun metagenomes and metatranscriptomes from every body site and every age. Every value links to the text it was read from.</p>
+<div class="big"><div><b>813,356</b><span>samples</span></div><div><b>5,086</b><span>projects</span></div><div><b>140</b><span>countries</span></div></div>
+<div class="btns"><a class="btn btn-main" href="https://microbiome-repo.colorado.edu/">Website<span class="sr-only">: Microbiome Repo</span></a><a class="btn" href="https://github.com/OlmLab/microbiome_repo">GitHub<span class="sr-only">: Microbiome Repo</span></a></div>
 </div>
 </article>
+<p style="margin: 24px 0 0; font-size: 14px; color: #646464">GitHub stars and Bioconda downloads as of December 2026. Catalog counts from Microbiome Repo release R2026.45.</p>
 </section>
 </div>
 
