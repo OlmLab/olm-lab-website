@@ -86,16 +86,13 @@ a.m:hover{border-color:#000000}
 .pub-note{margin:0;font-size:15px;color:#646464}
 .pubs:has(#pf-paper:checked) .pub:not([data-kind~=article]),
 .pubs:has(#pf-pre:checked) .pub:not([data-kind~=preprint]),
-.pubs:has(#pf-comm:checked) .pub:not([data-kind~=commentary]),
-.pubs:has(#pf-feat:checked) .pub:not([data-kind~=featured]){display:none}
+.pubs:has(#pf-comm:checked) .pub:not([data-kind~=commentary]){display:none}
 .pubs:has(#pf-paper:checked) .pub-year:not(:has([data-kind~=article])),
 .pubs:has(#pf-pre:checked) .pub-year:not(:has([data-kind~=preprint])),
-.pubs:has(#pf-comm:checked) .pub-year:not(:has([data-kind~=commentary])),
-.pubs:has(#pf-feat:checked) .pub-year:not(:has([data-kind~=featured])){display:none}
+.pubs:has(#pf-comm:checked) .pub-year:not(:has([data-kind~=commentary])){display:none}
 .pubs:has(#pf-paper:checked) .pub-era:not(:has([data-kind~=article])),
 .pubs:has(#pf-pre:checked) .pub-era:not(:has([data-kind~=preprint])),
-.pubs:has(#pf-comm:checked) .pub-era:not(:has([data-kind~=commentary])),
-.pubs:has(#pf-feat:checked) .pub-era:not(:has([data-kind~=featured])){display:none}
+.pubs:has(#pf-comm:checked) .pub-era:not(:has([data-kind~=commentary])){display:none}
 </style>
 <!-- PUBLICATIONS-STYLE:END -->
 </head>
@@ -143,9 +140,68 @@ a.m:hover{border-color:#000000}
 <input type="radio" name="pub-filter" id="pf-paper"><label for="pf-paper">Papers <span>40</span></label>
 <input type="radio" name="pub-filter" id="pf-pre"><label for="pf-pre">Preprints <span>5</span></label>
 <input type="radio" name="pub-filter" id="pf-comm"><label for="pf-comm">Commentaries <span>7</span></label>
-<input type="radio" name="pub-filter" id="pf-feat"><label for="pf-feat">★ Featured <span>7</span></label>
 </fieldset>
 <section class="pub-era" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px 48px; padding: 24px 0 0; border-top: 1px solid #E7E7E7">
+<div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-size: 22px; line-height: 1.3; font-weight: 600">Featured</h2>
+<p style="margin: 0; font-size: 15px; color: #646464">Selected papers and tools</p>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; max-width: 72ch">
+<div class="pub-year">
+<ol class="pub-list">
+<li class="pub" data-kind="article featured">
+<div class="pub-badges"><span class="b b-oa">Open access</span></div>
+<strong class="pub-title">Prehistoric global migration of vanishing gut microbes with humans</strong>
+<span class="pub-authors">Matthew M. Carter, Zhiru Liu, <strong style="font-weight: 600">Matthew R. Olm</strong>, Melanie Martin, Daniel D. Sprockett, <strong style="font-weight: 600">Parsa Ghadermazi</strong>, …, Justin L. Sonnenburg</span><details class="pub-all"><summary>All 15 authors</summary><span class="pub-authors">Matthew M. Carter, Zhiru Liu, <strong style="font-weight: 600">Matthew R. Olm</strong>, Melanie Martin, Daniel D. Sprockett, <strong style="font-weight: 600">Parsa Ghadermazi</strong>, Benjamin C. Trumble, Hillard Kaplan, Jonathan Stieglitz, Daniel Eid Rodriguez, David A. Relman, Erica D. Sonnenburg, Michael Gurven, Benjamin H. Good, Justin L. Sonnenburg</span></details>
+<span class="pub-venue"><em>Nature</em>, October 7, 2026</span>
+<div class="pub-foot"><span class="pub-links"><a href="https://doi.org/10.1038/s41586-026-11106-1">Paper<span class="sr-only">: Prehistoric global migration of vanishing gut microbes with humans</span></a></span><span class="pub-metrics"><a class="m" href="https://scholar.google.com/scholar?q=%22Prehistoric+global+migration+of+vanishing+gut+microbes+with+humans%22" title="Citations counted by OpenAlex; opens the paper on Google Scholar"><span class="m-k">Cited by</span><span class="m-v">8</span><span class="sr-only"> (Google Scholar): Prehistoric global migration of vanishing gut microbes with humans</span></a><a class="m" href="https://www.altmetric.com/details/doi/10.1038/s41586-026-11106-1" title="News, social media and policy mentions on Altmetric"><span class="m-k">Altmetric</span><span class="m-v m-go" aria-hidden="true">↗</span><span class="sr-only"> attention for: Prehistoric global migration of vanishing gut microbes with humans</span></a></span></div>
+</li>
+<li class="pub" data-kind="preprint featured">
+<div class="pub-badges"><span class="b b-pre">Preprint · bioRxiv</span><span class="b b-oa">Open access</span></div>
+<strong class="pub-title">ZipStrain enables rapid and precise strain-resolved metagenomics</strong>
+<span class="pub-authors"><strong style="font-weight: 600">Parsa Ghadermazi</strong>, Joanne B. Emerson, <strong style="font-weight: 600">Matthew R. Olm</strong></span>
+<span class="pub-venue"><em>bioRxiv</em>, May 22, 2026</span>
+<div class="pub-foot"><span class="pub-links"><a href="https://doi.org/10.64898/2026.05.20.726564">Preprint<span class="sr-only">: ZipStrain enables rapid and precise strain-resolved metagenomics</span></a><a href="https://github.com/OlmLab/ZipStrain">Code<span class="sr-only">: ZipStrain enables rapid and precise strain-resolved metagenomics</span></a><a href="https://olmlab.github.io/ZipStrain/">Documentation<span class="sr-only">: ZipStrain enables rapid and precise strain-resolved metagenomics</span></a></span><span class="pub-metrics"><a class="m" href="https://scholar.google.com/scholar?q=%22ZipStrain+enables+rapid+and+precise+strain-resolved+metagenomics%22" title="Citations counted by OpenAlex; opens the paper on Google Scholar"><span class="m-k">Cited by</span><span class="m-v">1</span><span class="sr-only"> (Google Scholar): ZipStrain enables rapid and precise strain-resolved metagenomics</span></a><a class="m" href="https://www.altmetric.com/details/doi/10.64898/2026.05.20.726564" title="News, social media and policy mentions on Altmetric"><span class="m-k">Altmetric</span><span class="m-v m-go" aria-hidden="true">↗</span><span class="sr-only"> attention for: ZipStrain enables rapid and precise strain-resolved metagenomics</span></a></span></div>
+</li>
+<li class="pub" data-kind="article featured">
+<div class="pub-badges"><span class="b b-oa">Open access</span></div>
+<strong class="pub-title">Metagenomic immunoglobulin sequencing reveals IgA coating of microbial strains in the healthy human gut</strong>
+<span class="pub-authors"><strong style="font-weight: 600">Matthew R. Olm</strong>, Sean P. Spencer, Tadashi Takeuchi, Evelyn Lemus Silva, Justin L. Sonnenburg</span>
+<span class="pub-venue"><em>Nature Microbiology</em>, January 2, 2025</span>
+<div class="pub-foot"><span class="pub-links"><a href="https://doi.org/10.1038/s41564-024-01887-4">Paper<span class="sr-only">: Metagenomic immunoglobulin sequencing reveals IgA coating of microbial strains in the healthy human gut</span></a><a href="https://github.com/MrOlm/MIGSeq_code">Code<span class="sr-only">: Metagenomic immunoglobulin sequencing reveals IgA coating of microbial strains in the healthy human gut</span></a><a href="https://doi.org/10.5281/zenodo.10367211">Data<span class="sr-only">: Metagenomic immunoglobulin sequencing reveals IgA coating of microbial strains in the healthy human gut</span></a></span><span class="pub-metrics"><a class="m" href="https://scholar.google.com/scholar?q=%22Metagenomic+immunoglobulin+sequencing+reveals+IgA+coating+of+microbial+strains+in+the+healthy+human+gut%22" title="Citations counted by OpenAlex; opens the paper on Google Scholar"><span class="m-k">Cited by</span><span class="m-v">35</span><span class="sr-only"> (Google Scholar): Metagenomic immunoglobulin sequencing reveals IgA coating of microbial strains in the healthy human gut</span></a><a class="m" href="https://www.altmetric.com/details/doi/10.1038/s41564-024-01887-4" title="News, social media and policy mentions on Altmetric"><span class="m-k">Altmetric</span><span class="m-v m-go" aria-hidden="true">↗</span><span class="sr-only"> attention for: Metagenomic immunoglobulin sequencing reveals IgA coating of microbial strains in the healthy human gut</span></a></span></div>
+</li>
+<li class="pub" data-kind="article featured">
+<div class="pub-badges"><span class="b b-oa">Open access</span></div>
+<strong class="pub-title">Ultra-deep sequencing of Hadza hunter-gatherers recovers vanishing gut microbes</strong>
+<span class="pub-authors">Matthew M. Carter*, <strong style="font-weight: 600">Matthew R. Olm*</strong>, Bryan D. Merrill*, Dylan Dahan, Surya Tripathi, Sean P. Spencer, Feiqiao B. Yu, Sunit Jain, Norma Neff, Aashish R. Jha, Erica D. Sonnenburg, Justin L. Sonnenburg</span>
+<span class="pub-venue"><em>Cell</em>, June 21, 2023</span>
+<div class="pub-foot"><span class="pub-links"><a href="https://doi.org/10.1016/j.cell.2023.05.046">Paper<span class="sr-only">: Ultra-deep sequencing of Hadza hunter-gatherers recovers vanishing gut microbes</span></a><a href="https://doi.org/10.5281/zenodo.7782709">Data<span class="sr-only">: Ultra-deep sequencing of Hadza hunter-gatherers recovers vanishing gut microbes</span></a></span><span class="pub-metrics"><a class="m" href="https://scholar.google.com/scholar?q=%22Ultra-deep+sequencing+of+Hadza+hunter-gatherers+recovers+vanishing+gut+microbes%22" title="Citations counted by OpenAlex; opens the paper on Google Scholar"><span class="m-k">Cited by</span><span class="m-v">251</span><span class="sr-only"> (Google Scholar): Ultra-deep sequencing of Hadza hunter-gatherers recovers vanishing gut microbes</span></a><a class="m" href="https://www.altmetric.com/details/doi/10.1016/j.cell.2023.05.046" title="News, social media and policy mentions on Altmetric"><span class="m-k">Altmetric</span><span class="m-v m-go" aria-hidden="true">↗</span><span class="sr-only"> attention for: Ultra-deep sequencing of Hadza hunter-gatherers recovers vanishing gut microbes</span></a></span></div>
+</li>
+<li class="pub" data-kind="article featured">
+<div class="pub-badges"><span class="b b-oa">Open access</span></div>
+<strong class="pub-title">Robust variation in infant gut microbiome assembly across a spectrum of lifestyles</strong>
+<span class="pub-authors"><strong style="font-weight: 600">Matthew R. Olm*</strong>, Dylan Dahan*, Matthew M. Carter, Bryan D. Merrill, Feiqiao B. Yu, Sunit Jain, …, Justin L. Sonnenburg</span><details class="pub-all"><summary>All 14 authors</summary><span class="pub-authors"><strong style="font-weight: 600">Matthew R. Olm*</strong>, Dylan Dahan*, Matthew M. Carter, Bryan D. Merrill, Feiqiao B. Yu, Sunit Jain, Xiandong Meng, Surya Tripathi, Hannah Wastyk, Norma Neff, Susan Holmes, Erica D. Sonnenburg, Aashish R. Jha, Justin L. Sonnenburg</span></details>
+<span class="pub-venue"><em>Science</em>, June 9, 2022</span>
+<div class="pub-foot"><span class="pub-links"><a href="https://doi.org/10.1126/science.abj2972">Paper<span class="sr-only">: Robust variation in infant gut microbiome assembly across a spectrum of lifestyles</span></a></span><span class="pub-metrics"><a class="m" href="https://scholar.google.com/scholar?q=%22Robust+variation+in+infant+gut+microbiome+assembly+across+a+spectrum+of+lifestyles%22" title="Citations counted by OpenAlex; opens the paper on Google Scholar"><span class="m-k">Cited by</span><span class="m-v">212</span><span class="sr-only"> (Google Scholar): Robust variation in infant gut microbiome assembly across a spectrum of lifestyles</span></a><a class="m" href="https://www.altmetric.com/details/doi/10.1126/science.abj2972" title="News, social media and policy mentions on Altmetric"><span class="m-k">Altmetric</span><span class="m-v m-go" aria-hidden="true">↗</span><span class="sr-only"> attention for: Robust variation in infant gut microbiome assembly across a spectrum of lifestyles</span></a></span></div>
+</li>
+<li class="pub" data-kind="article featured">
+<div class="pub-badges"><span class="b b-oa">Open access</span></div>
+<strong class="pub-title">inStrain profiles population microdiversity from metagenomic data and sensitively detects shared microbial strains</strong>
+<span class="pub-authors"><strong style="font-weight: 600">Matthew R. Olm</strong>, Alexander Crits-Christoph, Keith Bouma-Gregson, Brian A. Firek, Michael J. Morowitz, Jillian F. Banfield</span>
+<span class="pub-venue"><em>Nature Biotechnology</em>, January 18, 2021</span>
+<div class="pub-foot"><span class="pub-links"><a href="https://doi.org/10.1038/s41587-020-00797-0">Paper<span class="sr-only">: inStrain profiles population microdiversity from metagenomic data and sensitively detects shared microbial strains</span></a><a href="https://github.com/MrOlm/inStrain">Code<span class="sr-only">: inStrain profiles population microdiversity from metagenomic data and sensitively detects shared microbial strains</span></a><a href="https://instrain.readthedocs.io/en/latest/">Documentation<span class="sr-only">: inStrain profiles population microdiversity from metagenomic data and sensitively detects shared microbial strains</span></a></span><span class="pub-metrics"><a class="m" href="https://scholar.google.com/scholar?q=%22inStrain+profiles+population+microdiversity+from+metagenomic+data+and+sensitively+detects+shared+microbial+strains%22" title="Citations counted by OpenAlex; opens the paper on Google Scholar"><span class="m-k">Cited by</span><span class="m-v">565</span><span class="sr-only"> (Google Scholar): inStrain profiles population microdiversity from metagenomic data and sensitively detects shared microbial strains</span></a><a class="m" href="https://www.altmetric.com/details/doi/10.1038/s41587-020-00797-0" title="News, social media and policy mentions on Altmetric"><span class="m-k">Altmetric</span><span class="m-v m-go" aria-hidden="true">↗</span><span class="sr-only"> attention for: inStrain profiles population microdiversity from metagenomic data and sensitively detects shared microbial strains</span></a></span></div>
+</li>
+<li class="pub" data-kind="article featured">
+<div class="pub-badges"><span class="b b-oa">Open access</span></div>
+<strong class="pub-title">dRep: a tool for fast and accurate genomic comparisons that enables improved genome recovery from metagenomes through de-replication</strong>
+<span class="pub-authors"><strong style="font-weight: 600">Matthew R. Olm</strong>, Christopher T Brown, Brandon Brooks, Jillian F Banfield</span>
+<span class="pub-venue"><em>The ISME Journal</em>, July 25, 2017</span>
+<div class="pub-foot"><span class="pub-links"><a href="https://doi.org/10.1038/ismej.2017.126">Paper<span class="sr-only">: dRep: a tool for fast and accurate genomic comparisons that enables improved genome recovery from metagenomes through de-replication</span></a><a href="https://github.com/MrOlm/drep">Code<span class="sr-only">: dRep: a tool for fast and accurate genomic comparisons that enables improved genome recovery from metagenomes through de-replication</span></a><a href="https://drep.readthedocs.io/en/latest/">Documentation<span class="sr-only">: dRep: a tool for fast and accurate genomic comparisons that enables improved genome recovery from metagenomes through de-replication</span></a></span><span class="pub-metrics"><a class="m" href="https://scholar.google.com/scholar?q=%22dRep%3A+a+tool+for+fast+and+accurate+genomic+comparisons+that+enables+improved+genome+recovery+from+metagenomes+through+de-replication%22" title="Citations counted by OpenAlex; opens the paper on Google Scholar"><span class="m-k">Cited by</span><span class="m-v">3,143</span><span class="sr-only"> (Google Scholar): dRep: a tool for fast and accurate genomic comparisons that enables improved genome recovery from metagenomes through de-replication</span></a><a class="m" href="https://www.altmetric.com/details/doi/10.1038/ismej.2017.126" title="News, social media and policy mentions on Altmetric"><span class="m-k">Altmetric</span><span class="m-v m-go" aria-hidden="true">↗</span><span class="sr-only"> attention for: dRep: a tool for fast and accurate genomic comparisons that enables improved genome recovery from metagenomes through de-replication</span></a></span></div>
+</li>
+</ol></div>
+</div>
+</section>
+<section class="pub-era" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px 48px; padding: 48px 0 0; border-top: 1px solid #E7E7E7">
 <div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 4px">
 <h2 style="margin: 0; font-size: 22px; line-height: 1.3; font-weight: 600">At the Olm Lab</h2>
 <p style="margin: 0; font-size: 15px; color: #646464">CU Boulder, 2024–present</p>

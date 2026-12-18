@@ -200,27 +200,30 @@ a.m:hover{border-color:#000000}
 .pub-note{margin:0;font-size:15px;color:#646464}
 .pubs:has(#pf-paper:checked) .pub:not([data-kind~=article]),
 .pubs:has(#pf-pre:checked) .pub:not([data-kind~=preprint]),
-.pubs:has(#pf-comm:checked) .pub:not([data-kind~=commentary]),
-.pubs:has(#pf-feat:checked) .pub:not([data-kind~=featured]){display:none}
+.pubs:has(#pf-comm:checked) .pub:not([data-kind~=commentary]){display:none}
 .pubs:has(#pf-paper:checked) .pub-year:not(:has([data-kind~=article])),
 .pubs:has(#pf-pre:checked) .pub-year:not(:has([data-kind~=preprint])),
-.pubs:has(#pf-comm:checked) .pub-year:not(:has([data-kind~=commentary])),
-.pubs:has(#pf-feat:checked) .pub-year:not(:has([data-kind~=featured])){display:none}
+.pubs:has(#pf-comm:checked) .pub-year:not(:has([data-kind~=commentary])){display:none}
 .pubs:has(#pf-paper:checked) .pub-era:not(:has([data-kind~=article])),
 .pubs:has(#pf-pre:checked) .pub-era:not(:has([data-kind~=preprint])),
-.pubs:has(#pf-comm:checked) .pub-era:not(:has([data-kind~=commentary])),
-.pubs:has(#pf-feat:checked) .pub-era:not(:has([data-kind~=featured])){display:none}
+.pubs:has(#pf-comm:checked) .pub-era:not(:has([data-kind~=commentary])){display:none}
 </style>
 <!-- PUBLICATIONS-STYLE:END -->"""
 
 
-def era_section(title, subtitle, items, first):
-    years = OrderedDict()
-    for date, _, _, li in sorted(items, key=lambda t: t[0], reverse=True):
-        years.setdefault(date[:4], []).append(li)
-    groups = "\n".join(
-        f'<div class="pub-year"><h3 class="pub-yr">{y}</h3>\n<ol class="pub-list">\n' + "\n".join(lis) + "\n</ol></div>"
-        for y, lis in years.items())
+def era_section(title, subtitle, items, first, by_year=True):
+    items = sorted(items, key=lambda t: t[0], reverse=True)
+    if by_year:
+        years = OrderedDict()
+        for date, _, _, li in items:
+            years.setdefault(date[:4], []).append(li)
+        groups = "\n".join(
+            f'<div class="pub-year"><h3 class="pub-yr">{y}</h3>\n<ol class="pub-list">\n' + "\n".join(lis) + "\n</ol></div>"
+            for y, lis in years.items())
+    else:
+        # In the Featured section the "Featured" badge would only repeat the heading.
+        lis = [li.replace('<span class="b b-feat">★ Featured</span>', '') for _, _, _, li in items]
+        groups = '<div class="pub-year">\n<ol class="pub-list">\n' + "\n".join(lis) + "\n</ol></div>"
     pad = "24px 0 0" if first else "48px 0 0"
     return f"""<section class="pub-era" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px 48px; padding: {pad}; border-top: 1px solid #E7E7E7">
 <div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 4px">
@@ -247,7 +250,6 @@ def main():
     lab = [t for t in items if t[0] >= cfg["lab_start"]]
     earlier = [t for t in items if t[0] < cfg["lab_start"]]
     n = Counter(k for _, k, _, _ in items)
-    n_feat = sum(1 for t in items if t[2])
     first_year = min(t[0] for t in items)[:4]
     today = datetime.date.today()
     updated = f"{MONTHS[today.month - 1]} {today.year}"
@@ -267,9 +269,9 @@ def main():
 {chip("pf-paper", "Papers", n["article"])}
 {chip("pf-pre", "Preprints", n["preprint"])}
 {chip("pf-comm", "Commentaries", n["commentary"])}
-{chip("pf-feat", "★ Featured", n_feat)}
 </fieldset>
-{era_section("At the Olm Lab", f"CU Boulder, {cfg['lab_start'][:4]}–present", lab, True)}
+{era_section("Featured", "Selected papers and tools", [t for t in items if t[2]], True, by_year=False)}
+{era_section("At the Olm Lab", f"CU Boulder, {cfg['lab_start'][:4]}–present", lab, False)}
 {era_section("Earlier work", f"Matt Olm, {first_year}–{cfg['lab_start'][:4]}", earlier, False)}
 </div>
 <p class="pub-note">* Equal contribution</p>
