@@ -45,6 +45,38 @@ a{text-decoration-skip-ink:none}
 .foot-logo{display:flex;align-items:flex-end;height:40px}
 .site-name{font-family:'Roboto','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:32px;font-weight:700;line-height:1.1;letter-spacing:-0.01em;color:#000000;text-decoration-line:none}
 .site-name:hover{color:#000000;text-decoration-line:underline;text-decoration-color:#B07A12}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:28px}
+.card{display:flex;flex-direction:column;min-width:0;border:1px solid #E7E7E7;border-radius:14px;overflow:hidden;background:#FFFFFF;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 10px 28px rgba(0,0,0,.10);transform:translateY(-2px)}
+.card-media{box-sizing:border-box;display:flex;align-items:center;justify-content:center;aspect-ratio:2/1;border-bottom:1px solid #E7E7E7;overflow:hidden}
+.card-media img{display:block;width:100%;height:100%;object-fit:contain}
+.card-body{display:flex;flex-direction:column;gap:10px;flex:1;padding:22px 24px 24px}
+.repo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:14px;color:#646464}
+.repo svg{flex:none}
+.repo-slug{display:inline-flex;align-items:center;gap:6px}
+.lang{display:inline-flex;align-items:center;gap:6px}
+.lang::before{content:"";width:11px;height:11px;border-radius:50%;background:#3572A5}
+.card h3,.data h3{margin:0;font-size:24px;line-height:1.2;font-weight:700}
+.card p,.data p{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border:1px solid #D0D0D0;border-radius:999px;font-size:15px;font-weight:600;text-decoration:none;background:#FFFFFF}
+.btn:hover{border-color:#000000;text-decoration:none}
+.btn-main{background:#111111;border-color:#111111;color:#FFFFFF}
+.btn-main:hover{background:#000000;color:#FFFFFF}
+.c-zip .card-media{background:#FDF3D8;padding:18px 0}.c-zip .tag{background:#FDF3D8;color:#7A5410}
+.c-mt .card-media{background:#F8F4E9}.c-mt .tag{background:#E3F1EE;color:#1F5E55}
+.c-is .card-media{background:#FFFFFF;padding:12px}.c-is .tag{background:#FCE6DD;color:#8A3A1E}
+.c-dr .card-media{background:#FFFFFF;padding:12px}.c-dr .tag{background:#E4ECF8;color:#234C86}
+.data{display:flex;flex-wrap:wrap;border-radius:14px;overflow:hidden;border:1px solid #0F4C5C}
+.data-stats{flex:1 1 300px;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:36px 32px;background:#0F4C5C;color:#FFFFFF;position:relative;overflow:hidden}
+.data-stats b{display:block;font-size:clamp(40px,6vw,60px);line-height:1;font-weight:700;letter-spacing:-0.02em}
+.data-stats span{font-size:16px;color:#CFE6EA}
+.dots{position:absolute;right:-30px;top:-30px;width:170px;height:170px;opacity:.3}
+.data .card-body{flex:999 1 360px;background:#FFFFFF}
+.data .tag{background:#DDEFF2;color:#0F4C5C}
+@media (prefers-reduced-motion: reduce){.card,.card:hover{transition:none;transform:none}}
 </style>
 <script src="assets/js/dc-lite.js" defer></script>
 <script src="assets/js/pages/code.js" defer></script>
@@ -84,57 +116,65 @@ a{text-decoration-skip-ink:none}
 </section>
 
 <div style="max-width: 1120px; margin: 0 auto; padding: 56px clamp(20px, 5vw, 48px) 72px">
-<p style="margin: 0 0 8px; font-size: 19px; line-height: 1.55">Below are the programs we have developed and the datasets that accompany our papers. Our code is on GitHub, under <a href="https://github.com/OlmLab">OlmLab<span class="sr-only"> (the lab’s GitHub organization)</span></a> and <a href="https://github.com/MrOlm">MrOlm<span class="sr-only"> (Matt Olm’s GitHub account)</span></a>.</p>
-<section style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px 48px; padding: 24px 0 48px; border-top: 1px solid #E7E7E7">
-<h2 style="flex: 1 1 220px; margin: 0; font-size: 22px; line-height: 1.3; font-weight: 600">Software</h2>
-<div style="flex: 999 1 560px; min-width: 0; max-width: 66ch; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 4px">
-<strong style="font-weight: 600; font-size: 18px">ZipStrain</strong>
-<p style="margin: 0">Fast, precise strain-resolved metagenomics at scale. It profiles mapped reads at single-nucleotide resolution and compares samples to tell whether they share a strain.</p>
-<span style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; margin-top: 4px"><a href="https://github.com/OlmLab/ZipStrain">GitHub<span class="sr-only">: ZipStrain</span></a><a href="https://olmlab.github.io/ZipStrain/">Documentation<span class="sr-only">: ZipStrain</span></a><a href="https://doi.org/10.64898/2026.05.20.726564">Preprint<span class="sr-only">: ZipStrain</span></a></span>
+<p style="margin: 0 0 32px; max-width: 66ch; font-size: 19px; line-height: 1.55">Below are the programs we have developed and the datasets that accompany our papers. Our code is on GitHub, under <a href="https://github.com/OlmLab">OlmLab<span class="sr-only"> (the lab’s GitHub organization)</span></a> and <a href="https://github.com/MrOlm">MrOlm<span class="sr-only"> (Matt Olm’s GitHub account)</span></a>.</p>
+<section style="padding: 40px 0 56px; border-top: 1px solid #E7E7E7">
+<h2 style="margin: 0 0 24px; font-size: 26px; line-height: 1.3; font-weight: 600">Software</h2>
+<div class="cards">
+<article class="card c-zip">
+<div class="card-media"><img src="assets/img/code/zipstrain-logo.svg" alt="ZipStrain logo: a zipper whose teeth are colored DNA bases" loading="lazy"></div>
+<div class="card-body">
+<div class="repo"><span class="repo-slug"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"></path></svg>OlmLab/ZipStrain</span><span class="lang">Python</span></div>
+<h3>ZipStrain</h3>
+<p>Fast, precise strain-resolved metagenomics at scale. It profiles mapped reads at single-nucleotide resolution and compares samples to tell whether they share a strain.</p>
+<div class="tags"><span class="tag">New</span><span class="tag">Strain tracking</span></div>
+<div class="btns"><a class="btn btn-main" href="https://github.com/OlmLab/ZipStrain">GitHub<span class="sr-only">: ZipStrain</span></a><a class="btn" href="https://olmlab.github.io/ZipStrain/">Docs<span class="sr-only">: ZipStrain</span></a><a class="btn" href="https://doi.org/10.64898/2026.05.20.726564">Preprint<span class="sr-only">: ZipStrain</span></a></div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 4px">
-<strong style="font-weight: 600; font-size: 18px">MetaTrawl</strong>
-<p style="margin: 0">A workflow and database for strain analysis across large metagenomic collections. Starting from SRA accessions or local reads, it handles reference discovery, alignment, ZipStrain profiling and pairwise comparisons, and lets you add samples over time.</p>
-<span style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; margin-top: 4px"><a href="https://github.com/OlmLab/MetaTrawl">GitHub<span class="sr-only">: MetaTrawl</span></a><a href="https://pypi.org/project/metatrawl/">PyPI<span class="sr-only">: MetaTrawl</span></a></span>
+</article>
+<article class="card c-mt">
+<div class="card-media"><img src="assets/img/code/metatrawl-concept.svg" alt="MetaTrawl concept art: a tree of microbial genomes over many sequencing samples" loading="lazy"></div>
+<div class="card-body">
+<div class="repo"><span class="repo-slug"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"></path></svg>OlmLab/MetaTrawl</span><span class="lang">Python</span></div>
+<h3>MetaTrawl</h3>
+<p>A workflow and database for strain analysis across large metagenomic collections. Starting from SRA accessions or local reads, it handles reference discovery, alignment, ZipStrain profiling and pairwise comparisons, and lets you add samples over time.</p>
+<div class="tags"><span class="tag">New</span><span class="tag">Workflow</span><span class="tag">Database</span></div>
+<div class="btns"><a class="btn btn-main" href="https://github.com/OlmLab/MetaTrawl">GitHub<span class="sr-only">: MetaTrawl</span></a><a class="btn" href="https://pypi.org/project/metatrawl/">PyPI<span class="sr-only">: MetaTrawl</span></a></div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 4px">
-<strong style="font-weight: 600; font-size: 18px">inStrain</strong>
-<p style="margin: 0">Profiles population microdiversity from metagenomic data and sensitively detects shared microbial strains.</p>
-<span style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; margin-top: 4px"><a href="https://github.com/MrOlm/inStrain">GitHub<span class="sr-only">: inStrain</span></a><a href="https://instrain.readthedocs.io/en/latest/">Documentation<span class="sr-only">: inStrain</span></a><a href="https://doi.org/10.1038/s41587-020-00797-0">Paper<span class="sr-only">: inStrain</span></a></span>
+</article>
+<article class="card c-is">
+<div class="card-media"><img src="assets/img/code/instrain-overview.jpg" alt="inStrain workflow: microbiome samples, metagenomic reads, mapping files, inStrain profile and inStrain compare" loading="lazy"></div>
+<div class="card-body">
+<div class="repo"><span class="repo-slug"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"></path></svg>MrOlm/inStrain</span><span class="lang">Python</span></div>
+<h3>inStrain</h3>
+<p>Profiles population microdiversity from metagenomic data and sensitively detects shared microbial strains.</p>
+<div class="tags"><span class="tag">Microdiversity</span><span class="tag">Strain sharing</span></div>
+<div class="btns"><a class="btn btn-main" href="https://github.com/MrOlm/inStrain">GitHub<span class="sr-only">: inStrain</span></a><a class="btn" href="https://instrain.readthedocs.io/en/latest/">Docs<span class="sr-only">: inStrain</span></a><a class="btn" href="https://doi.org/10.1038/s41587-020-00797-0">Paper<span class="sr-only">: inStrain</span></a></div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 4px">
-<strong style="font-weight: 600; font-size: 18px">dRep</strong>
-<p style="margin: 0">Rapid comparison and dereplication of genomes.</p>
-<span style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; margin-top: 4px"><a href="https://github.com/MrOlm/drep">GitHub<span class="sr-only">: dRep</span></a><a href="https://drep.readthedocs.io/en/latest/">Documentation<span class="sr-only">: dRep</span></a><a href="https://doi.org/10.1038/ismej.2017.126">Paper<span class="sr-only">: dRep</span></a></span>
+</article>
+<article class="card c-dr">
+<div class="card-media"><img src="assets/img/code/drep-strains.jpg" alt="dRep figure: genomes clustered into strains and species" loading="lazy"></div>
+<div class="card-body">
+<div class="repo"><span class="repo-slug"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"></path></svg>MrOlm/drep</span><span class="lang">Python</span></div>
+<h3>dRep</h3>
+<p>Rapid comparison and dereplication of genomes.</p>
+<div class="tags"><span class="tag">Genome comparison</span><span class="tag">Dereplication</span></div>
+<div class="btns"><a class="btn btn-main" href="https://github.com/MrOlm/drep">GitHub<span class="sr-only">: dRep</span></a><a class="btn" href="https://drep.readthedocs.io/en/latest/">Docs<span class="sr-only">: dRep</span></a><a class="btn" href="https://doi.org/10.1038/ismej.2017.126">Paper<span class="sr-only">: dRep</span></a></div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 4px">
-<strong style="font-weight: 600; font-size: 18px">dRep and inStrain tutorial</strong>
-<p style="margin: 0">A hands-on walkthrough of both programs, made for the EBAME7 workshop.</p>
-<span style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; margin-top: 4px"><a href="https://github.com/MrOlm/drep_instrain_tutorial">GitHub<span class="sr-only">: dRep and inStrain tutorial</span></a></span>
-</div>
+</article>
 </div>
 </section>
 
-<section style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px 48px; padding: 48px 0; border-top: 1px solid #E7E7E7">
-<h2 style="flex: 1 1 220px; margin: 0; font-size: 22px; line-height: 1.3; font-weight: 600">Data</h2>
-<div style="flex: 999 1 560px; min-width: 0; max-width: 66ch; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 4px">
-<strong style="font-weight: 600; font-size: 18px">Microbiome Repo</strong>
-<p style="margin: 0">A curated, evidence-linked catalog of public human shotgun-metagenome studies, with per-sample metadata. Its Infant Gut Shotgun-Metagenome Catalog covers 389 studies and more than 150,000 samples.</p>
-<span style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; margin-top: 4px"><a href="https://olmlab.github.io/microbiome_repo/">Website<span class="sr-only">: Microbiome Repo</span></a><a href="https://github.com/OlmLab/microbiome_repo">GitHub<span class="sr-only">: Microbiome Repo</span></a></span>
+<section style="padding: 48px 0 0; border-top: 1px solid #E7E7E7">
+<h2 style="margin: 0 0 24px; font-size: 26px; line-height: 1.3; font-weight: 600">Data</h2>
+<article class="data">
+<div class="data-stats"><svg class="dots" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3" fill="#8FB8DE"/><circle cx="10" cy="30" r="3" fill="#F2C14E"/><circle cx="10" cy="50" r="5" fill="#F2C14E"/><circle cx="10" cy="70" r="5" fill="#E07A5F"/><circle cx="10" cy="130" r="3" fill="#E07A5F"/><circle cx="10" cy="170" r="5" fill="#E07A5F"/><circle cx="10" cy="190" r="5" fill="#F2C14E"/><circle cx="30" cy="30" r="6" fill="#FFFFFF"/><circle cx="30" cy="50" r="4" fill="#8FB8DE"/><circle cx="30" cy="70" r="5" fill="#F2C14E"/><circle cx="30" cy="110" r="5" fill="#FFFFFF"/><circle cx="30" cy="130" r="6" fill="#FFFFFF"/><circle cx="30" cy="150" r="6" fill="#6CC3B5"/><circle cx="30" cy="170" r="5" fill="#F2C14E"/><circle cx="30" cy="190" r="6" fill="#E07A5F"/><circle cx="50" cy="10" r="6" fill="#E07A5F"/><circle cx="50" cy="30" r="4" fill="#F2C14E"/><circle cx="50" cy="50" r="4" fill="#8FB8DE"/><circle cx="50" cy="70" r="5" fill="#8FB8DE"/><circle cx="50" cy="110" r="4" fill="#E07A5F"/><circle cx="50" cy="130" r="3" fill="#6CC3B5"/><circle cx="50" cy="150" r="4" fill="#F2C14E"/><circle cx="50" cy="170" r="4" fill="#E07A5F"/><circle cx="50" cy="190" r="3" fill="#E07A5F"/><circle cx="70" cy="10" r="5" fill="#E07A5F"/><circle cx="70" cy="30" r="5" fill="#E07A5F"/><circle cx="70" cy="90" r="3" fill="#E07A5F"/><circle cx="70" cy="110" r="6" fill="#E07A5F"/><circle cx="70" cy="130" r="6" fill="#FFFFFF"/><circle cx="70" cy="170" r="3" fill="#E07A5F"/><circle cx="70" cy="190" r="4" fill="#E07A5F"/><circle cx="90" cy="30" r="5" fill="#FFFFFF"/><circle cx="90" cy="50" r="4" fill="#8FB8DE"/><circle cx="90" cy="90" r="3" fill="#F2C14E"/><circle cx="90" cy="130" r="4" fill="#FFFFFF"/><circle cx="90" cy="150" r="6" fill="#FFFFFF"/><circle cx="90" cy="170" r="3" fill="#F2C14E"/><circle cx="110" cy="10" r="6" fill="#6CC3B5"/><circle cx="110" cy="30" r="4" fill="#8FB8DE"/><circle cx="110" cy="50" r="3" fill="#6CC3B5"/><circle cx="110" cy="70" r="4" fill="#8FB8DE"/><circle cx="110" cy="110" r="3" fill="#F2C14E"/><circle cx="110" cy="130" r="4" fill="#FFFFFF"/><circle cx="110" cy="150" r="4" fill="#8FB8DE"/><circle cx="110" cy="190" r="3" fill="#E07A5F"/><circle cx="130" cy="10" r="6" fill="#F2C14E"/><circle cx="130" cy="30" r="3" fill="#8FB8DE"/><circle cx="130" cy="50" r="4" fill="#E07A5F"/><circle cx="130" cy="70" r="6" fill="#E07A5F"/><circle cx="130" cy="110" r="5" fill="#E07A5F"/><circle cx="130" cy="170" r="5" fill="#6CC3B5"/><circle cx="130" cy="190" r="4" fill="#E07A5F"/><circle cx="150" cy="10" r="3" fill="#6CC3B5"/><circle cx="150" cy="30" r="6" fill="#FFFFFF"/><circle cx="150" cy="50" r="6" fill="#8FB8DE"/><circle cx="150" cy="70" r="3" fill="#6CC3B5"/><circle cx="150" cy="110" r="5" fill="#F2C14E"/><circle cx="150" cy="130" r="6" fill="#6CC3B5"/><circle cx="150" cy="150" r="4" fill="#6CC3B5"/><circle cx="150" cy="170" r="5" fill="#FFFFFF"/><circle cx="170" cy="10" r="6" fill="#F2C14E"/><circle cx="170" cy="30" r="3" fill="#8FB8DE"/><circle cx="170" cy="50" r="5" fill="#FFFFFF"/><circle cx="170" cy="90" r="3" fill="#FFFFFF"/><circle cx="170" cy="130" r="5" fill="#F2C14E"/><circle cx="170" cy="150" r="6" fill="#8FB8DE"/><circle cx="170" cy="170" r="5" fill="#8FB8DE"/><circle cx="170" cy="190" r="6" fill="#8FB8DE"/><circle cx="190" cy="10" r="3" fill="#FFFFFF"/><circle cx="190" cy="50" r="6" fill="#8FB8DE"/><circle cx="190" cy="110" r="4" fill="#E07A5F"/><circle cx="190" cy="150" r="3" fill="#FFFFFF"/><circle cx="190" cy="170" r="4" fill="#6CC3B5"/></svg><div><b>389</b><span>infant gut studies</span></div><div><b>150,000+</b><span>shotgun metagenome samples</span></div></div>
+<div class="card-body">
+<div class="repo"><span class="repo-slug"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"></path></svg>OlmLab/microbiome_repo</span></div>
+<h3>Microbiome Repo</h3>
+<p>A curated, evidence-linked catalog of public human shotgun-metagenome studies, with per-sample metadata. The first release is the Infant Gut Shotgun-Metagenome Catalog.</p>
+<div class="tags"><span class="tag">Catalog</span><span class="tag">Sample metadata</span></div>
+<div class="btns"><a class="btn btn-main" href="https://microbiomerepo.com/">Website<span class="sr-only">: Microbiome Repo</span></a><a class="btn" href="https://github.com/OlmLab/microbiome_repo">GitHub<span class="sr-only">: Microbiome Repo</span></a></div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 4px">
-<strong style="font-weight: 600; font-size: 18px">Hadza hunter-gatherer metagenomes</strong>
-<p style="margin: 0">Genomes, mapping databases and inStrain profiles supporting “Ultra-deep sequencing of Hadza hunter-gatherers recovers vanishing gut microbes” (<em>Cell</em>, 2023).</p>
-<span style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; margin-top: 4px"><a href="https://doi.org/10.5281/zenodo.7782709">Zenodo<span class="sr-only">: Hadza hunter-gatherer metagenomes</span></a><a href="https://github.com/MrOlm/ZenodoREADME">Data guide<span class="sr-only">: Hadza hunter-gatherer metagenomes</span></a></span>
-</div>
-<div style="display: flex; flex-direction: column; gap: 4px">
-<strong style="font-weight: 600; font-size: 18px">MIG-Seq</strong>
-<p style="margin: 0">Notebooks and data supporting “Metagenomic immunoglobulin sequencing reveals IgA coating of microbial strains in the healthy human gut” (<em>Nature Microbiology</em>, 2025).</p>
-<span style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; margin-top: 4px"><a href="https://github.com/MrOlm/MIGSeq_code">Code<span class="sr-only">: MIG-Seq</span></a><a href="https://doi.org/10.5281/zenodo.10367211">Zenodo<span class="sr-only">: MIG-Seq</span></a></span>
-</div>
-</div>
+</article>
 </section>
 </div>
 
